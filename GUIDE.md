@@ -187,7 +187,39 @@ adb shell am start -n com.diegofelipe.appmyphone/.MainActivity
 
 ---
 
-## 6. Cómo Escalar la App en Fase 2
+## 6. Testing (Unitarios + UI Compose)
+
+El proyecto incluye pruebas unitarias JVM (`src/test/`) e instrumentadas con Compose UI (`src/androidTest/`), configuradas mediante `gradle/libs.versions.toml` (`junit`, `kotlinx-coroutines-test`, `androidx-compose-ui-test-junit4`, `androidx-compose-ui-test-manifest`, `androidx-junit` y `AndroidJUnitRunner` en todos los módulos).
+
+### Archivos de prueba por módulo
+- **`:core:designsystem`**
+  - `core/designsystem/src/test/kotlin/com/diegofelipe/appmyphone/core/designsystem/theme/DesignSystemTokensTest.kt`: Verifica la escala monotónica de `AppSpacing`, los tiempos/límites de `AppMotion` y `CalmEasing`, y la consistencia/contraste de `LightColorScheme` y `DarkColorScheme`.
+  - `core/designsystem/src/androidTest/kotlin/com/diegofelipe/appmyphone/core/designsystem/theme/AppMyPhoneThemeTest.kt`: Verifica en UI Compose que `AppMyPhoneTheme(darkTheme = false/true)` aplica `LightColorScheme`/`DarkColorScheme` y expone `AppMyPhoneThemeTokens`.
+- **`:core:ui`**
+  - `core/ui/src/androidTest/kotlin/com/diegofelipe/appmyphone/core/ui/CoreUiComponentsTest.kt`: Verifica `CalmSurface`, las transiciones con reloj virtual (`mainClock`) de `SoberEntrance` y la expansión/asentamiento de `MinimalAccentLine`.
+- **`:feature:welcome`**
+  - `feature/welcome/src/test/kotlin/com/diegofelipe/appmyphone/feature/welcome/MainDispatcherRule.kt`: Regla JUnit con `StandardTestDispatcher` para controlar `Dispatchers.Main` en tests de corrutinas.
+  - `feature/welcome/src/test/kotlin/com/diegofelipe/appmyphone/feature/welcome/WelcomeUiStateTest.kt`: Valida valores por defecto de `WelcomeUiState` y la propiedad derivada `fullGreeting`.
+  - `feature/welcome/src/test/kotlin/com/diegofelipe/appmyphone/feature/welcome/WelcomeViewModelTest.kt`: Verifica con tiempo virtual (`advanceTimeBy`, `runCurrent`, `advanceUntilIdle`) que `isRevealed` permanece `false` antes de `120 ms` y cambia a `true` exactamente a los `120 ms`.
+  - `feature/welcome/src/androidTest/kotlin/com/diegofelipe/appmyphone/feature/welcome/WelcomeScreenTest.kt`: Valida `WelcomeScreen` en estado revelado y durante la transición animada de oculto a visible, incluyendo semántica de accesibilidad (`"Bienvenido LORD Diego Felipe"`).
+
+### Comandos de ejecución
+Una vez configurado JDK 17+, Android SDK 35 y el `gradle-wrapper.jar`:
+
+```zsh
+# Pruebas unitarias JVM (no requiere emulador ni dispositivo)
+./gradlew testDebugUnitTest
+
+# Pruebas unitarias de un módulo específico
+./gradlew :feature:welcome:testDebugUnitTest
+
+# Pruebas instrumentadas Compose UI (requiere emulador o dispositivo conectado)
+./gradlew connectedDebugAndroidTest
+```
+
+---
+
+## 7. Cómo Escalar la App en Fase 2
 
 ### A. Agregar un nuevo módulo `:feature:<name>`
 Usa la skill del proyecto en `.agents/skills/new-feature-module/SKILL.md`:
@@ -213,7 +245,7 @@ Cuando la app crezca hacia lógica de negocio, datos o red:
 - **`:core:common`**: Utilidades, *dispatchers* de corrutinas con Hilt (`@IoDispatcher`, etc.) y `Result`/helpers transversales.
 - **`:core:network` / `:core:database`**: Fuentes de datos concretas; dependen de `:core:model` y `:core:common`.
 - **`:core:data`**: Repositorios que exponen interfaces hacia `:feature:*` y coordinan fuentes locales/remotas.
-- **`:core:testing`**: Reglas y *fakes* compartidos cuando se habilite la fase de pruebas unitarias y de UI.
+- **`:core:testing`**: Reglas y *fakes* compartidos cuando crezcan las capas de dominio y datos.
 
 Recuerda mantener `:core:designsystem` libre de dependencias internas y `:core:ui` dependiente solo de `:core:designsystem` (y opcionalmente `:core:model` solo si algún componente compartido lo amerita, aunque es preferible mantener `:core:ui` agnóstico al dominio).
 

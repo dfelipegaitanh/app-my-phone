@@ -7,11 +7,12 @@
 - [x] `:core:designsystem` adaptive minimalist theme & motion tokens
 - [x] `:core:ui` reusable base components
 - [x] `:feature:welcome` sober entrance animation ("Bienvenido LORD Diego Felipe") & `:app` wiring
+- [x] Phase 1 test suite: unit tests (`:core:designsystem`, `:feature:welcome`) & Compose UI instrumented tests (`:core:designsystem`, `:core:ui`, `:feature:welcome`)
 - [x] Technical static audit & final developer guide (`GUIDE.md`)
-- [ ] **Pendiente de entorno:** Compilación y verificación Gradle (`./gradlew :app:assembleDebug`) tras instalar JDK 17+, Android Studio / Android SDK 35 en macOS y generar `gradle/wrapper/gradle-wrapper.jar` (o sincronizar desde Android Studio).
+- [ ] **Pendiente de entorno:** Compilación y ejecución de tests Gradle (`./gradlew :app:assembleDebug`, `testDebugUnitTest`, `connectedDebugAndroidTest`) tras instalar JDK 17+, Android Studio / Android SDK 35 en macOS y generar `gradle/wrapper/gradle-wrapper.jar` (o sincronizar desde Android Studio).
 
 ## Phase 2: Growth & Parallelization (Future)
 - Add Type-Safe Navigation Compose in `:app`
 - Introduce `:core:model`, `:core:common`, `:core:data`, `:core:network` as needed
-- Add unit & UI tests (`:core:testing`)
+- Add shared test fixtures/fakes module (`:core:testing`) as domain/data layers grow
 - Enable `/swarm` for parallel `:feature:*` development once `:core` stabilizes
