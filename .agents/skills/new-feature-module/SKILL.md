@@ -21,5 +21,5 @@ Follow these steps whenever adding a new feature module to `app-my-phone`:
    - `<Name>Screen.kt`: Contains stateful `<Name>Route` (collects state, wires ViewModel) and stateless `<Name>Screen` (pure UI consuming `AppMyPhoneTheme` tokens).
 5. **Wire in `:app`:**
    Add `implementation(project(":feature:<name>"))` in `app/build.gradle.kts` and connect navigation.
-6. **Update `brain/`:**
-   Update `brain/ARCHITECTURE.md` and `brain/ROADMAP.md`.
+6. **Update `.agents/brain/`:**
+   Update `.agents/brain/ARCHITECTURE.md` and `.agents/brain/ROADMAP.md`.

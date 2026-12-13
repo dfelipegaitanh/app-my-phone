@@ -49,7 +49,7 @@ El proyecto aplica un flujo de dependencias unidireccional y estricto:
 - `build.gradle.kts`: Registra con `apply false` los plugins `android-application`, `android-library`, `compose-compiler`, `ksp` y `hilt`.
 - `gradle/libs.versions.toml`: Fuente única de versiones y coordenadas de dependencias.
 - `gradle.properties`: Activa compilación paralela, caché de Gradle, AndroidX y `nonTransitiveRClass=true`.
-- `brain/ARCHITECTURE.md`, `brain/CONVENTIONS.md`, `brain/AGENTS.md`, `brain/ROADMAP.md`: Memoria técnica y hoja de ruta del proyecto.
+- `.agents/brain/ARCHITECTURE.md`, `.agents/brain/CONVENTIONS.md`, `.agents/brain/AGENTS.md`, `.agents/brain/ROADMAP.md`: Memoria técnica y hoja de ruta del proyecto.
 - `.agents/rules/android-architecture.md` y `.agents/skills/new-feature-module/SKILL.md`: Reglas y skill operativa para agentes/desarrolladores.
 
 ---
@@ -237,7 +237,7 @@ Usa la skill del proyecto en `.agents/skills/new-feature-module/SKILL.md`:
    - `<Name>ViewModel.kt` (`@HiltViewModel`, `@Inject constructor()`, `StateFlow`)
    - `<Name>Screen.kt` (`<Name>Route` stateful + `<Name>Screen` stateless usando `AppMyPhoneThemeTokens`)
 5. **Conectar en `:app`:** Agrega `implementation(project(":feature:<name>"))` en `app/build.gradle.kts` y cablea su ruta desde el grafo de navegación en `:app`.
-6. **Sincronizar documentación:** Actualiza `brain/ARCHITECTURE.md` y `brain/ROADMAP.md`.
+6. **Sincronizar documentación:** Actualiza `.agents/brain/ARCHITECTURE.md` y `.agents/brain/ROADMAP.md`.
 
 ### B. Agregar nuevos módulos `:core:*`
 Cuando la app crezca hacia lógica de negocio, datos o red:
@@ -250,7 +250,7 @@ Cuando la app crezca hacia lógica de negocio, datos o red:
 Recuerda mantener `:core:designsystem` libre de dependencias internas y `:core:ui` dependiente solo de `:core:designsystem` (y opcionalmente `:core:model` solo si algún componente compartido lo amerita, aunque es preferible mantener `:core:ui` agnóstico al dominio).
 
 ### C. Paralelización con `/swarm`
-Cuando `:core:designsystem`, `:core:ui` y el núcleo `:core:model`/`:core:data` estén estables, el equipo de agentes puede trabajar en paralelo usando `/swarm` respetando los límites de `brain/AGENTS.md`:
+Cuando `:core:designsystem`, `:core:ui` y el núcleo `:core:model`/`:core:data` estén estables, el equipo de agentes puede trabajar en paralelo usando `/swarm` respetando los límites de `.agents/brain/AGENTS.md`:
 - Un agente por cada `:feature:<name>` independiente (gracias a que los `:feature:*` nunca se importan entre sí).
 - Un agente integrador (`android-architect-gradle` / `:app`) para el grafo Type-Safe Navigation Compose en `:app`.
-- Un agente auditor (`android-reviewer-docs`) al cierre para validar fronteras, ejecutar `./gradlew :app:assembleDebug` y mantener `GUIDE.md` y `brain/` al día.
+- Un agente auditor (`android-reviewer-docs`) al cierre para validar fronteras, ejecutar `./gradlew :app:assembleDebug` y mantener `GUIDE.md` y `.agents/brain/` al día.

@@ -16,6 +16,6 @@
 - Keep module `build.gradle.kts` files minimal and consistent.
 
 ## 4. Git & Documentation
-- Keep `brain/` updated whenever an architectural decision changes.
+- Keep `.agents/brain/` updated whenever an architectural decision changes.
 - Work on `dev` (or feature branches off `dev`); never push to a remote unless explicitly requested.
 - Commit in logical, atomic units immediately after each meaningful milestone (build setup, design system, feature, tests, docs/audit) using conventional messages (`chore:`, `feat:`, `build:`, `test:`, `fix:`, `docs:`).

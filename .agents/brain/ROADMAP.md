@@ -1,7 +1,7 @@
 # Roadmap — app-my-phone
 
 ## Phase 1: Foundation & Welcome (Current)
-- [x] Brain & AI Software Factory setup (`brain/`, `AGENTS.md`, `.agents/`)
+- [x] Brain & AI Software Factory setup (`.agents/brain/`, `AGENTS.md`, `.agents/`)
 - [x] Local Git repository initialized
 - [x] Multi-module Gradle skeleton (`:app`, `:core:designsystem`, `:core:ui`, `:feature:welcome`) + Version Catalog + Hilt/KSP
 - [x] `:core:designsystem` adaptive minimalist theme & motion tokens
