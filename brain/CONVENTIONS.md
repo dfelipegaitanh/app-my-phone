@@ -17,4 +17,5 @@
 
 ## 4. Git & Documentation
 - Keep `brain/` updated whenever an architectural decision changes.
-- Commit in logical, atomic units with clear conventional-style messages (`chore:`, `feat:`, `build:`, `docs:`).
+- Work on `dev` (or feature branches off `dev`); never push to a remote unless explicitly requested.
+- Commit in logical, atomic units immediately after each meaningful milestone (build setup, design system, feature, tests, docs/audit) using conventional messages (`chore:`, `feat:`, `build:`, `test:`, `fix:`, `docs:`).
