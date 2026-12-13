@@ -10,7 +10,7 @@ Follow these steps whenever adding a new feature module to `app-my-phone`:
 1. **Register in `settings.gradle.kts`:**
    Add `include(":feature:<name>")`.
 2. **Create `feature/<name>/build.gradle.kts`:**
-   - Apply Android Library, Kotlin Android, Kotlin Compose, and Hilt/KSP plugins from `libs.versions.toml`.
+   - Apply `android-library`, `compose-compiler`, `ksp`, and `hilt` plugins from `libs.versions.toml` (do **not** apply `kotlin-android`; AGP 9.0+ provides built-in Kotlin).
    - Set `namespace = "com.diegofelipe.appmyphone.feature.<name>"`.
    - Depend on `implementation(project(":core:designsystem"))` and `implementation(project(":core:ui"))`. Never depend on another `:feature:*`.
 3. **Create `feature/<name>/src/main/AndroidManifest.xml`:**

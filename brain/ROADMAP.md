@@ -3,11 +3,12 @@
 ## Phase 1: Foundation & Welcome (Current)
 - [x] Brain & AI Software Factory setup (`brain/`, `AGENTS.md`, `.agents/`)
 - [x] Local Git repository initialized
-- [ ] Multi-module Gradle skeleton (`:app`, `:core:designsystem`, `:core:ui`, `:feature:welcome`) + Version Catalog + Hilt/KSP
-- [ ] `:core:designsystem` adaptive minimalist theme & motion tokens
-- [ ] `:core:ui` reusable base components
-- [ ] `:feature:welcome` sober entrance animation ("Bienvenido LORD Diego Felipe") & `:app` wiring
-- [ ] Technical audit & final developer guide (`GUIDE.md`)
+- [x] Multi-module Gradle skeleton (`:app`, `:core:designsystem`, `:core:ui`, `:feature:welcome`) + Version Catalog + Hilt/KSP
+- [x] `:core:designsystem` adaptive minimalist theme & motion tokens
+- [x] `:core:ui` reusable base components
+- [x] `:feature:welcome` sober entrance animation ("Bienvenido LORD Diego Felipe") & `:app` wiring
+- [x] Technical static audit & final developer guide (`GUIDE.md`)
+- [ ] **Pendiente de entorno:** Compilación y verificación Gradle (`./gradlew :app:assembleDebug`) tras instalar JDK 17+, Android Studio / Android SDK 35 en macOS y generar `gradle/wrapper/gradle-wrapper.jar` (o sincronizar desde Android Studio).
 
 ## Phase 2: Growth & Parallelization (Future)
 - Add Type-Safe Navigation Compose in `:app`
