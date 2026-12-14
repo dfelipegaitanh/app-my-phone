@@ -42,4 +42,4 @@ Single Source of Truth for the technical architecture of **app-my-phone**.
 
 ## 3. Initial Feature Scope (Phase 1)
 - Welcome screen displaying **"Bienvenido LORD Diego Felipe"** with a sober entrance animation (fade + subtle vertical offset + minimalist accent) settling into a calm resting state.
-- Unit/UI tests are intentionally deferred for Phase 1.
+- Phase 1 test suite included across `:core:designsystem`, `:core:ui`, and `:feature:welcome` (JVM unit tests for tokens/state/ViewModel + Compose UI instrumented tests for theme, core components, and WelcomeScreen), pending execution once JDK 17+ / Android SDK 35 are configured locally.

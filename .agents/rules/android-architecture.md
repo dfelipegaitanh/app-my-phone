@@ -9,4 +9,4 @@ trigger: always_on
 - Never import one `:feature:*` module from another `:feature:*` module.
 - Never hardcode hex colors (`Color(0x...)`) or raw typography styles inside `:feature:*`; always consume `AppMyPhoneTheme` and design tokens from `:core:designsystem`.
 - Use KSP (never KAPT) for Hilt and other annotation processors.
-- Keep `brain/ROADMAP.md` and `brain/ARCHITECTURE.md` in sync when adding new modules.
+- Keep `.agents/brain/ROADMAP.md` and `.agents/brain/ARCHITECTURE.md` in sync when adding new modules.

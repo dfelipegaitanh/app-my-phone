@@ -10,7 +10,7 @@ Follow these steps whenever adding a new feature module to `app-my-phone`:
 1. **Register in `settings.gradle.kts`:**
    Add `include(":feature:<name>")`.
 2. **Create `feature/<name>/build.gradle.kts`:**
-   - Apply Android Library, Kotlin Android, Kotlin Compose, and Hilt/KSP plugins from `libs.versions.toml`.
+   - Apply `android-library`, `compose-compiler`, `ksp`, and `hilt` plugins from `libs.versions.toml` (do **not** apply `kotlin-android`; AGP 9.0+ provides built-in Kotlin).
    - Set `namespace = "com.diegofelipe.appmyphone.feature.<name>"`.
    - Depend on `implementation(project(":core:designsystem"))` and `implementation(project(":core:ui"))`. Never depend on another `:feature:*`.
 3. **Create `feature/<name>/src/main/AndroidManifest.xml`:**
@@ -21,5 +21,5 @@ Follow these steps whenever adding a new feature module to `app-my-phone`:
    - `<Name>Screen.kt`: Contains stateful `<Name>Route` (collects state, wires ViewModel) and stateless `<Name>Screen` (pure UI consuming `AppMyPhoneTheme` tokens).
 5. **Wire in `:app`:**
    Add `implementation(project(":feature:<name>"))` in `app/build.gradle.kts` and connect navigation.
-6. **Update `brain/`:**
-   Update `brain/ARCHITECTURE.md` and `brain/ROADMAP.md`.
+6. **Update `.agents/brain/`:**
+   Update `.agents/brain/ARCHITECTURE.md` and `.agents/brain/ROADMAP.md`.

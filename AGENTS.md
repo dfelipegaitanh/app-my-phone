@@ -1,10 +1,10 @@
 # app-my-phone — Workspace Agent Instructions
 
-Before planning or modifying code in this repository, read the centralized project brain in `brain/`:
-- Architecture & Module Graph: `brain/ARCHITECTURE.md`
-- Coding Conventions: `brain/CONVENTIONS.md`
-- AI Software Factory Roster: `brain/AGENTS.md`
-- Current Roadmap: `brain/ROADMAP.md`
+Before planning or modifying code in this repository, read the centralized project brain in `.agents/brain/`:
+- Architecture & Module Graph: `.agents/brain/ARCHITECTURE.md`
+- Coding Conventions: `.agents/brain/CONVENTIONS.md`
+- AI Software Factory Roster: `.agents/brain/AGENTS.md`
+- Current Roadmap: `.agents/brain/ROADMAP.md`
 
 ## Non-Negotiable Guardrails
 1. **Strict Module Boundaries:** `:feature:*` modules NEVER depend on each other. `:core:designsystem` has zero internal module dependencies.
